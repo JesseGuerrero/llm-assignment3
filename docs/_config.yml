@@ -1,0 +1,6 @@
+title: "Sequential Fine-Tuning of Phi-3.5-Mini with QLoRA"
+description: "Imitation Learning, Catastrophic Forgetting, and Multi-Task Evaluation"
+theme: minima
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag

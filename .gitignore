@@ -1,0 +1,27 @@
+# Raw data (downloadable from HuggingFace)
+data/raw/
+
+# Large training data (regenerable via prepare_data.py)
+data/train.json
+
+# Model checkpoints and weights (too large for git)
+checkpoints/
+*.safetensors
+
+# Wandb logs
+wandb/
+
+# IDE
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDF (large binary)
+*.pdf

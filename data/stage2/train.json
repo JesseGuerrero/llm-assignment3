@@ -1,0 +1,252 @@
+[
+  {
+    "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+    "input": "Best purchase I've ever made! The sound quality is phenomenal, comfort is outstanding, and the noise cancellation is world-class. Worth every penny.",
+    "output": "{\"text\":\"Best purchase I've ever made! The sound quality is\",\"label\":\"positive\",\"confidence\":0.99}"
+  },
+  {
+    "instruction": "Classify the programming language of this code snippet. Return a JSON object with \"language\" (one of: \"python\", \"javascript\", \"java\", \"cpp\", \"rust\", \"go\", \"other\"), \"confidence\" (number 0.0-1.0), and \"indicators\" (array of identifying features).",
+    "input": "const express = require('express');\nconst app = express();\napp.get('/api/users', async (req, res) => {\n  const users = await db.query('SELECT * FROM users');\n  res.json(users);\n});",
+    "output": "{\"language\": \"javascript\", \"confidence\": 0.98, \"indicators\": [\"const keyword with require() for module import\", \"express framework usage\", \"async/await syntax\", \"arrow function (req, res) =>\", \"res.json() Express response method\", \"app.get() route handler\", \"Node.js-style module system (require)\"]}"
+  },
+  {
+    "instruction": "Classify this news headline by topic. Return a JSON object with \"headline\": string, \"category\" (one of: \"politics\", \"technology\", \"sports\", \"business\", \"science\", \"entertainment\", \"health\"), and \"subcategory\": string.",
+    "input": "NASA's Artemis III Mission Successfully Lands First Woman on the Moon",
+    "output": "{\"headline\":\"NASA's Artemis III Mission Successfully Lands First Woman on the Moon\",\"category\":\"science\",\"subcategory\":\"space exploration\"}"
+  },
+  {
+    "instruction": "Classify this email as spam or not. Return a JSON object with \"subject\" (the email subject), \"classification\" (one of: \"spam\", \"not_spam\"), \"reason\" (brief explanation).",
+    "input": "Subject: Team standup notes - March 15\n\nHi team, here are the action items from today's standup: 1) Jake will finish the API refactor by Wednesday, 2) Maria will update the test suite, 3) Sprint review moved to Friday 2pm.",
+    "output": "{\"subject\":\"Team standup notes - March 15\",\"classification\":\"not_spam\",\"reason\":\"This is a routine internal team communication sharing standup meeting notes and action items, with no promotional or malicious content.\"}"
+  },
+  {
+    "instruction": "Classify the toxicity level of this online comment. Return a JSON object with \"text\" (first 50 chars), \"is_toxic\" (boolean), \"toxicity_type\" (one of: \"none\", \"insult\", \"threat\", \"harassment\", \"hate_speech\"), and \"severity\" (one of: \"none\", \"mild\", \"moderate\", \"severe\").",
+    "input": "This is the dumbest take I've ever seen. You clearly have no idea what you're talking about. Go back to school.",
+    "output": "{\"text\":\"This is the dumbest take I've ever seen. You clear\",\"is_toxic\":true,\"toxicity_type\":\"insult\",\"severity\":\"mild\"}"
+  },
+  {
+    "instruction": "Classify this customer support ticket by urgency. Return a JSON object with \"ticket_summary\" (one sentence), \"category\" (one of: \"billing\", \"technical\", \"account\", \"feedback\", \"other\"), and \"priority\" (one of: \"critical\", \"high\", \"medium\", \"low\").",
+    "input": "I've been charged twice for my subscription this month. My card shows two $49.99 charges on Dec 1st and Dec 3rd. I need a refund for the duplicate charge immediately.",
+    "output": "{\"ticket_summary\":\"Customer was charged twice ($49.99 each on Dec 1st and Dec 3rd) for their monthly subscription and is requesting an immediate refund for the duplicate charge.\",\"category\":\"billing\",\"priority\":\"high\"}"
+  },
+  {
+    "instruction": "Classify this customer support ticket by urgency. Return a JSON object with \"ticket_summary\" (one sentence), \"category\" (one of: \"billing\", \"technical\", \"account\", \"feedback\", \"other\"), and \"priority\" (one of: \"critical\", \"high\", \"medium\", \"low\").",
+    "input": "Just wanted to say I love the new dark mode feature! Would be cool if you added custom themes too.",
+    "output": "{\"ticket_summary\":\"Customer expresses appreciation for the new dark mode feature and suggests adding custom themes.\",\"category\":\"feedback\",\"priority\":\"low\"}"
+  },
+  {
+    "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+    "input": "This laptop is absolutely terrible. The battery dies after two hours, the keyboard feels cheap, and it crashed three times in the first week. Complete waste of money.",
+    "output": "{\"text\":\"This laptop is absolutely terrible. The battery die\",\"label\":\"negative\",\"confidence\":0.98}"
+  },
+  {
+    "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+    "input": "The camera quality is decent for the price. Nothing amazing but gets the job done. Battery life is average.",
+    "output": "{\"text\":\"The camera quality is decent for the price. Nothin\",\"label\":\"neutral\",\"confidence\":0.85}"
+  },
+  {
+    "instruction": "Classify this news headline by topic. Return a JSON object with \"headline\": string, \"category\" (one of: \"politics\", \"technology\", \"sports\", \"business\", \"science\", \"entertainment\", \"health\"), and \"subcategory\": string.",
+    "input": "Federal Reserve Holds Interest Rates Steady Amid Inflation Concerns",
+    "output": "{\"headline\":\"Federal Reserve Holds Interest Rates Steady Amid Inflation Concerns\",\"category\":\"business\",\"subcategory\":\"monetary policy\"}"
+  },
+  {
+    "instruction": "Parse the following email into a JSON object with fields: \"from\", \"to\", \"subject\", \"date\", \"action_items\" (array of strings).",
+    "input": "From: john.smith@acme.com\nTo: sarah.jones@acme.com\nDate: Jan 8, 2025\nSubject: Q1 Planning\n\nHi Sarah, please review the budget proposal by Friday, schedule a meeting with the marketing team next week, and send me the updated KPIs before our Monday standup.",
+    "output": "{\"from\":\"john.smith@acme.com\",\"to\":\"sarah.jones@acme.com\",\"subject\":\"Q1 Planning\",\"date\":\"Jan 8, 2025\",\"action_items\":[\"Review the budget proposal by Friday\",\"Schedule a meeting with the marketing team next week\",\"Send updated KPIs before Monday standup\"]}"
+  },
+  {
+    "instruction": "Parse this flight itinerary into a JSON object with a \"flights\" array where each flight has: \"airline\", \"flight_number\", \"departure_city\", \"arrival_city\", \"departure_time\", and \"arrival_time\".",
+    "input": "Outbound: United UA 234, San Antonio to Chicago O'Hare, departs 7:15 AM arrives 9:45 AM. Connection: United UA 891, Chicago O'Hare to London Heathrow, departs 11:30 AM arrives 12:45 AM+1. Return: British Airways BA 193, London Heathrow to San Antonio via Dallas, departs 10:00 AM arrives 4:30 PM.",
+    "output": "{\"flights\":[{\"airline\":\"United\",\"flight_number\":\"UA 234\",\"departure_city\":\"San Antonio\",\"arrival_city\":\"Chicago O'Hare\",\"departure_time\":\"7:15 AM\",\"arrival_time\":\"9:45 AM\"},{\"airline\":\"United\",\"flight_number\":\"UA 891\",\"departure_city\":\"Chicago O'Hare\",\"arrival_city\":\"London Heathrow\",\"departure_time\":\"11:30 AM\",\"arrival_time\":\"12:45 AM+1\"},{\"airline\":\"British Airways\",\"flight_number\":\"BA 193\",\"departure_city\":\"London Heathrow\",\"arrival_city\":\"San Antonio via Dallas\",\"departure_time\":\"10:00 AM\",\"arrival_time\":\"4:30 PM\"}]}"
+  },
+  {
+    "instruction": "Extract the financial data from this quarterly report summary into a JSON object with: \"company\", \"quarter\", \"year\", \"revenue\", \"net_income\", \"eps\", and \"yoy_growth\".",
+    "input": "Apple Inc. reported Q4 2024 results: revenue of $94.9 billion, up 6% year-over-year. Net income was $14.7 billion. Earnings per share came in at $1.64, beating analyst expectations of $1.60.",
+    "output": "{\"company\":\"Apple Inc.\",\"quarter\":\"Q4\",\"year\":2024,\"revenue\":\"$94.9 billion\",\"net_income\":\"$14.7 billion\",\"eps\":\"$1.64\",\"yoy_growth\":\"6%\"}"
+  },
+  {
+    "instruction": "Parse this recipe into a JSON object with \"title\", \"prep_time\", \"cook_time\", \"servings\" (number), and \"ingredients\" (array of objects with \"item\", \"quantity\", and \"unit\").",
+    "input": "Classic Banana Bread - Prep: 15 min, Cook: 60 min, Serves 8. You'll need 3 ripe bananas, 1/3 cup melted butter, 3/4 cup sugar, 1 egg, 1 teaspoon vanilla extract, 1 teaspoon baking soda, and 1.5 cups all-purpose flour.",
+    "output": "{\"title\":\"Classic Banana Bread\",\"prep_time\":\"15 min\",\"cook_time\":\"60 min\",\"servings\":8,\"ingredients\":[{\"item\":\"ripe bananas\",\"quantity\":\"3\",\"unit\":\"whole\"},{\"item\":\"melted butter\",\"quantity\":\"1/3\",\"unit\":\"cup\"},{\"item\":\"sugar\",\"quantity\":\"3/4\",\"unit\":\"cup\"},{\"item\":\"egg\",\"quantity\":\"1\",\"unit\":\"whole\"},{\"item\":\"vanilla extract\",\"quantity\":\"1\",\"unit\":\"teaspoon\"},{\"item\":\"baking soda\",\"quantity\":\"1\",\"unit\":\"teaspoon\"},{\"item\":\"all-purpose flour\",\"quantity\":\"1.5\",\"unit\":\"cups\"}]}"
+  },
+  {
+    "instruction": "Extract the event details from this announcement into a JSON object with: \"event_name\", \"date\", \"time\", \"location\", \"organizer\", and \"registration_fee\".",
+    "input": "Join us for TechSummit 2025, hosted by the Bay Area Developer Guild on Saturday, June 14th from 9:00 AM to 5:00 PM at the Moscone Center in San Francisco. Early bird registration is $150.",
+    "output": "{\"event_name\":\"TechSummit 2025\",\"date\":\"Saturday, June 14th, 2025\",\"time\":\"9:00 AM to 5:00 PM\",\"location\":\"Moscone Center, San Francisco\",\"organizer\":\"Bay Area Developer Guild\",\"registration_fee\":\"$150\"}"
+  },
+  {
+    "instruction": "Extract all numerical statistics from this sports report into a JSON object with a \"stats\" array containing objects with \"player\", \"stat_type\", and \"value\".",
+    "input": "LeBron James finished with 32 points, 8 rebounds, and 11 assists. Anthony Davis added 28 points and 14 rebounds. Austin Reaves contributed 18 points and 6 assists off the bench.",
+    "output": "{\"stats\":[{\"player\":\"LeBron James\",\"stat_type\":\"points\",\"value\":32},{\"player\":\"LeBron James\",\"stat_type\":\"rebounds\",\"value\":8},{\"player\":\"LeBron James\",\"stat_type\":\"assists\",\"value\":11},{\"player\":\"Anthony Davis\",\"stat_type\":\"points\",\"value\":28},{\"player\":\"Anthony Davis\",\"stat_type\":\"rebounds\",\"value\":14},{\"player\":\"Austin Reaves\",\"stat_type\":\"points\",\"value\":18},{\"player\":\"Austin Reaves\",\"stat_type\":\"assists\",\"value\":6}]}"
+  },
+  {
+    "instruction": "Extract all addresses mentioned in the text and return them as a JSON array of objects with \"street\", \"city\", \"state\", and \"zip\" fields.",
+    "input": "Our main office is at 450 Serra Mall, Stanford, CA 94305. The satellite office moved to 1600 Amphitheatre Parkway, Mountain View, CA 94043 last year. Send returns to 410 Terry Ave N, Seattle, WA 98109.",
+    "output": "[{\"street\":\"450 Serra Mall\",\"city\":\"Stanford\",\"state\":\"CA\",\"zip\":\"94305\"},{\"street\":\"1600 Amphitheatre Parkway\",\"city\":\"Mountain View\",\"state\":\"CA\",\"zip\":\"94043\"},{\"street\":\"410 Terry Ave N\",\"city\":\"Seattle\",\"state\":\"WA\",\"zip\":\"98109\"}]"
+  },
+  {
+    "instruction": "Extract the product information from this review into a JSON object with fields: \"product_name\", \"brand\", \"price\", \"rating\" (as a number), and \"pros\" (as an array).",
+    "input": "I bought the Sony WH-1000XM5 headphones for $349.99 and I'd give them a solid 4.5 out of 5. The noise cancellation is incredible, battery life lasts forever, and they're super comfortable for long flights.",
+    "output": "{\"product_name\":\"WH-1000XM5\",\"brand\":\"Sony\",\"price\":349.99,\"rating\":4.5,\"pros\":[\"The noise cancellation is incredible\",\"Battery life lasts forever\",\"Super comfortable for long flights\"]}"
+  },
+  {
+    "instruction": "Extract all the technical specifications from this product listing into a JSON object with fields for each specification.",
+    "input": "MacBook Pro 16-inch (2024): Apple M3 Max chip, 36GB unified memory, 1TB SSD storage, 16.2-inch Liquid Retina XDR display (3456x2234), 22-hour battery life, weighs 4.7 pounds, three Thunderbolt 4 ports, HDMI port, MagSafe 3.",
+    "output": "{\"product_name\":\"MacBook Pro 16-inch\",\"year\":2024,\"chip\":\"Apple M3 Max\",\"unified_memory_gb\":36,\"storage\":\"1TB SSD\",\"display_size_inches\":16.2,\"display_type\":\"Liquid Retina XDR\",\"display_resolution\":\"3456x2234\",\"battery_life_hours\":22,\"weight_pounds\":4.7,\"ports\":{\"thunderbolt_4\":3,\"hdmi\":1,\"magsafe_3\":1}}"
+  },
+  {
+    "instruction": "Extract all person names, their roles, and any dates mentioned in the text. Return a JSON object with a \"people\" array where each entry has \"name\", \"role\", and \"date\" fields.",
+    "input": "On March 15, 2024, CEO Laura Chen announced that VP of Engineering Marcus Webb would lead the new AI division. CTO Diana Patel confirmed the restructuring during the board meeting.",
+    "output": "{\"people\":[{\"name\":\"Laura Chen\",\"role\":\"CEO\",\"date\":\"March 15, 2024\"},{\"name\":\"Marcus Webb\",\"role\":\"VP of Engineering\",\"date\":\"March 15, 2024\"},{\"name\":\"Diana Patel\",\"role\":\"CTO\",\"date\":\"March 15, 2024\"}]}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"message\": \"He said \"hello\" to everyone\", \"count\": 5}",
+    "output": "{\"message\":\"He said \\\"hello\\\" to everyone\",\"count\":5}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"users\": [{\"id\": 1, \"name\": \"John\"}, {\"id\": 2, \"name\": \"Jane\"}}",
+    "output": "{\"users\": [{\"id\": 1, \"name\": \"John\"}, {\"id\": 2, \"name\": \"Jane\"}]}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"log_entry\": {\"level\": \"ERROR\", \"message\": \"Connection failed: timeout after 30s\", \"metadata\": {\"retry_count\": 3, \"endpoint\": \"https://api.example.com/v2/data\", \"correlation_id\": undefined}}}",
+    "output": "{\"log_entry\": {\"level\": \"ERROR\", \"message\": \"Connection failed: timeout after 30s\", \"metadata\": {\"retry_count\": 3, \"endpoint\": \"https://api.example.com/v2/data\", \"correlation_id\": null}}}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{'name': 'Bob', 'scores': [95, 87, 92], 'passed': True}",
+    "output": "{\"name\": \"Bob\", \"scores\": [95, 87, 92], \"passed\": true}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"name\": \"Test\"\n\"value\": 42\n\"active\": true}",
+    "output": "{\"name\":\"Test\",\"value\":42,\"active\":true}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"name\": \"Alice\", \"age\": 30, \"email\": \"alice@example.com\",}",
+    "output": "{\"name\": \"Alice\", \"age\": 30, \"email\": \"alice@example.com\"}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "[{\"item\": \"laptop\", \"price\": 999.99}, {\"item\": \"mouse\", \"price\": 29.99,]",
+    "output": "[{\"item\": \"laptop\", \"price\": 999.99}, {\"item\": \"mouse\", \"price\": 29.99}]"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{name: \"Server Config\", settings: {memory: \"16GB\", cpu: 4, storage: \"500GB\"}}",
+    "output": "{\"name\": \"Server Config\", \"settings\": {\"memory\": \"16GB\", \"cpu\": 4, \"storage\": \"500GB\"}}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"data\": {\"items\": [{\"id\": 1, \"label\": \"first\"}, {\"id\": 2, \"label\": \"second\",}], \"total\": 2,}}",
+    "output": "{\"data\": {\"items\": [{\"id\": 1, \"label\": \"first\"}, {\"id\": 2, \"label\": \"second\"}], \"total\": 2}}"
+  },
+  {
+    "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+    "input": "{\"config\": {\"host\": \"localhost\", port: 8080, \"debug\": true, \"tags\": [\"web\", \"api\"]}}",
+    "output": "{\"config\": {\"host\": \"localhost\", \"port\": 8080, \"debug\": true, \"tags\": [\"web\", \"api\"]}}"
+  },
+  {
+    "instruction": "Create a JSON object representing a shipping order that matches: {\"order_id\": string, \"status\": one of [\"pending\", \"processing\", \"shipped\", \"delivered\", \"returned\"], \"items\": array of {\"sku\": string, \"name\": string, \"quantity\": integer, \"price\": number}, \"shipping_address\": {\"street\": string, \"city\": string, \"state\": string, \"zip\": string}, \"total\": number}.",
+    "input": "",
+    "output": "{\"order_id\": \"ORD-20250117-0384\", \"status\": \"processing\", \"items\": [{\"sku\": \"SKU-10234\", \"name\": \"Wireless Bluetooth Headphones\", \"quantity\": 2, \"price\": 49.99}, {\"sku\": \"SKU-20891\", \"name\": \"USB-C Charging Cable 6ft\", \"quantity\": 3, \"price\": 12.99}, {\"sku\": \"SKU-30412\", \"name\": \"Laptop Stand Adjustable\", \"quantity\": 1, \"price\": 34.95}], \"shipping_address\": {\"street\": \"742 Evergreen Terrace\", \"city\": \"Springfield\", \"state\": \"IL\", \"zip\": \"62704\"}, \"total\": 173.90}"
+  },
+  {
+    "instruction": "Generate a JSON object representing an API error response conforming to this schema: {\"error\": {\"code\": integer, \"type\": one of [\"validation_error\", \"auth_error\", \"not_found\", \"rate_limit\", \"server_error\"], \"message\": string, \"details\": array of {\"field\": string, \"issue\": string}}}.",
+    "input": "",
+    "output": "{\"error\":{\"code\":422,\"type\":\"validation_error\",\"message\":\"The request body contains invalid or missing fields.\",\"details\":[{\"field\":\"email\",\"issue\":\"Must be a valid email address.\"},{\"field\":\"age\",\"issue\":\"Must be an integer greater than or equal to 0.\"},{\"field\":\"username\",\"issue\":\"This field is required and cannot be empty.\"}]}}"
+  },
+  {
+    "instruction": "Generate a JSON object for a fitness workout log matching: {\"date\": string (YYYY-MM-DD), \"workout_type\": one of [\"strength\", \"cardio\", \"flexibility\", \"hiit\"], \"duration_minutes\": integer, \"exercises\": array of {\"name\": string, \"sets\": integer, \"reps\": integer, \"weight_lbs\": number}, \"calories_burned\": integer, \"notes\": string}.",
+    "input": "",
+    "output": "{\"date\":\"2025-01-15\",\"workout_type\":\"strength\",\"duration_minutes\":55,\"exercises\":[{\"name\":\"Barbell Bench Press\",\"sets\":4,\"reps\":8,\"weight_lbs\":185},{\"name\":\"Incline Dumbbell Press\",\"sets\":3,\"reps\":10,\"weight_lbs\":60},{\"name\":\"Cable Flyes\",\"sets\":3,\"reps\":12,\"weight_lbs\":30},{\"name\":\"Tricep Dips\",\"sets\":3,\"reps\":12,\"weight_lbs\":0},{\"name\":\"Overhead Tricep Extension\",\"sets\":3,\"reps\":10,\"weight_lbs\":45}],\"calories_burned\":420,\"notes\":\"Solid push day. Increased bench press weight by 5 lbs from last session. Felt strong throughout, good mind-muscle connection on flyes.\"}"
+  },
+  {
+    "instruction": "Create a JSON array of exactly 3 book objects matching this schema: {\"title\": string, \"author\": string, \"year\": integer, \"genre\": one of [\"fiction\", \"non-fiction\", \"science\", \"history\", \"biography\"], \"pages\": integer, \"isbn\": string}.",
+    "input": "",
+    "output": "[{\"title\":\"The Silent Meridian\",\"author\":\"Elizabeth Crowley\",\"year\":2019,\"genre\":\"fiction\",\"pages\":342,\"isbn\":\"978-0-13-468599-1\"},{\"title\":\"The Structure of Scientific Revolutions\",\"author\":\"Thomas S. Kuhn\",\"year\":1962,\"genre\":\"science\",\"pages\":210,\"isbn\":\"978-0-226-45812-0\"},{\"title\":\"Churchill: Walking with Destiny\",\"author\":\"Andrew Roberts\",\"year\":2018,\"genre\":\"biography\",\"pages\":1152,\"isbn\":\"978-1-101-98099-6\"}]"
+  },
+  {
+    "instruction": "Generate a valid JSON object representing a user profile that conforms to this schema: {\"name\": string, \"age\": integer, \"email\": string, \"subscription\": one of [\"free\", \"pro\", \"enterprise\"], \"features_enabled\": array of strings}. Make up realistic data.",
+    "input": "",
+    "output": "{\"name\": \"Sarah Mitchell\", \"age\": 34, \"email\": \"sarah.mitchell@outlook.com\", \"subscription\": \"pro\", \"features_enabled\": [\"dark_mode\", \"analytics_dashboard\", \"export_csv\", \"priority_support\", \"custom_reports\"]}"
+  },
+  {
+    "instruction": "Generate a JSON array of 2 employee records conforming to this schema: {\"employee_id\": string (format: EMP-XXXX), \"name\": string, \"department\": one of [\"engineering\", \"marketing\", \"sales\", \"hr\", \"finance\"], \"title\": string, \"start_date\": string (YYYY-MM-DD), \"salary\": number, \"is_manager\": boolean}.",
+    "input": "",
+    "output": "[{\"employee_id\":\"EMP-4821\",\"name\":\"Sarah Chen\",\"department\":\"engineering\",\"title\":\"Senior Software Engineer\",\"start_date\":\"2021-03-15\",\"salary\":128000,\"is_manager\":false},{\"employee_id\":\"EMP-7356\",\"name\":\"Marcus Johnson\",\"department\":\"finance\",\"title\":\"Finance Director\",\"start_date\":\"2018-09-01\",\"salary\":145000,\"is_manager\":true}]"
+  },
+  {
+    "instruction": "Create a JSON object representing a student transcript entry conforming to: {\"student_id\": string, \"course_code\": string, \"course_name\": string, \"semester\": one of [\"fall\", \"spring\", \"summer\"], \"year\": integer, \"grade\": one of [\"A\", \"B\", \"C\", \"D\", \"F\", \"W\"], \"credit_hours\": integer (1-4)}.",
+    "input": "",
+    "output": "{\"student_id\": \"STU-2024-00347\", \"course_code\": \"CS201\", \"course_name\": \"Data Structures and Algorithms\", \"semester\": \"fall\", \"year\": 2024, \"grade\": \"A\", \"credit_hours\": 3}"
+  },
+  {
+    "instruction": "Generate a JSON object representing a weather forecast that matches this schema: {\"city\": string, \"date\": string (YYYY-MM-DD), \"high_temp_f\": number, \"low_temp_f\": number, \"conditions\": string, \"precipitation_chance\": number (0-100), \"wind_mph\": number}.",
+    "input": "",
+    "output": "{\"city\": \"Denver\", \"date\": \"2025-01-15\", \"high_temp_f\": 42, \"low_temp_f\": 25, \"conditions\": \"Partly Cloudy\", \"precipitation_chance\": 20, \"wind_mph\": 12}"
+  },
+  {
+    "instruction": "Create a JSON object for a movie listing that conforms to: {\"title\": string, \"director\": string, \"year\": integer (1900-2025), \"runtime_minutes\": integer, \"genres\": array of strings (max 3), \"rating\": one of [\"G\", \"PG\", \"PG-13\", \"R\", \"NC-17\"], \"imdb_score\": number (1.0-10.0)}.",
+    "input": "",
+    "output": "{\"title\": \"The Vanishing Horizon\", \"director\": \"Elena Marchetti\", \"year\": 2019, \"runtime_minutes\": 128, \"genres\": [\"Thriller\", \"Drama\", \"Mystery\"], \"rating\": \"R\", \"imdb_score\": 7.4}"
+  },
+  {
+    "instruction": "Generate a JSON object for a restaurant menu item conforming to: {\"name\": string, \"description\": string (max 100 chars), \"price\": number, \"currency\": \"USD\", \"category\": one of [\"appetizer\", \"entree\", \"dessert\", \"beverage\"], \"allergens\": array of strings, \"vegetarian\": boolean}.",
+    "input": "",
+    "output": "{\"name\": \"Grilled Atlantic Salmon\", \"description\": \"Pan-seared salmon fillet with lemon butter sauce, served with roasted asparagus and wild rice.\", \"price\": 24.99, \"currency\": \"USD\", \"category\": \"entree\", \"allergens\": [\"fish\", \"dairy\"], \"vegetarian\": false}"
+  },
+  {
+    "instruction": "Generate a JSON function call for the \"query_database\" function with parameters: \"table\" (string), \"columns\" (array of strings), \"where\" (object with field/operator/value), \"order_by\" (string), \"limit\" (integer). The user wants the top 10 customers by total_spent from the customers table, only those with status 'active', showing name, email, and total_spent.",
+    "input": "",
+    "output": "{\"function\":\"query_database\",\"parameters\":{\"table\":\"customers\",\"columns\":[\"name\",\"email\",\"total_spent\"],\"where\":{\"field\":\"status\",\"operator\":\"=\",\"value\":\"active\"},\"order_by\":\"total_spent DESC\",\"limit\":10}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"create_calendar_event\" with parameters: \"title\" (string), \"start_time\" (ISO 8601), \"end_time\" (ISO 8601), \"location\" (string, optional), \"attendees\" (array of emails), \"reminder_minutes\" (integer). Schedule a team lunch next Tuesday from noon to 1pm at Luigi's Pizza, invite alice@work.com and bob@work.com, with a 30 minute reminder.",
+    "input": "",
+    "output": "{\"function\":\"create_calendar_event\",\"parameters\":{\"title\":\"Team Lunch\",\"start_time\":\"2025-07-15T12:00:00\",\"end_time\":\"2025-07-15T13:00:00\",\"location\":\"Luigi's Pizza\",\"attendees\":[\"alice@work.com\",\"bob@work.com\"],\"reminder_minutes\":30}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"set_thermostat\" with parameters: \"device_id\" (string), \"target_temp_f\" (number), \"mode\" (one of: \"heat\", \"cool\", \"auto\", \"off\"), \"schedule\" (object with \"start_time\" and \"end_time\" as HH:MM strings, optional). Set the living room thermostat (device LR-001) to 72 degrees in auto mode from 8am to 10pm.",
+    "input": "",
+    "output": "{\"function\":\"set_thermostat\",\"parameters\":{\"device_id\":\"LR-001\",\"target_temp_f\":72,\"mode\":\"auto\",\"schedule\":{\"start_time\":\"08:00\",\"end_time\":\"22:00\"}}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"resize_image\" with parameters: \"source_url\" (string), \"width\" (integer), \"height\" (integer), \"format\" (one of: \"png\", \"jpg\", \"webp\"), \"quality\" (integer 1-100), \"maintain_aspect_ratio\" (boolean). Resize the image at https://example.com/photo.png to 800x600 as a webp at 85% quality, keeping aspect ratio.",
+    "input": "",
+    "output": "{\"function\":\"resize_image\",\"parameters\":{\"source_url\":\"https://example.com/photo.png\",\"width\":800,\"height\":600,\"format\":\"webp\",\"quality\":85,\"maintain_aspect_ratio\":true}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"create_user\" with parameters: \"username\" (string), \"email\" (string), \"role\" (one of: \"admin\", \"editor\", \"viewer\"), \"permissions\" (array of strings), \"metadata\" (object, optional). Create an editor user for jane.doe@company.com with permissions to read, write, and publish, and set their department to 'marketing' in metadata.",
+    "input": "",
+    "output": "{\"function\":\"create_user\",\"parameters\":{\"username\":\"jane.doe\",\"email\":\"jane.doe@company.com\",\"role\":\"editor\",\"permissions\":[\"read\",\"write\",\"publish\"],\"metadata\":{\"department\":\"marketing\"}}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"deploy_service\" with parameters: \"service_name\" (string), \"version\" (semver string), \"environment\" (one of: \"dev\", \"staging\", \"production\"), \"replicas\" (integer), \"health_check_path\" (string), \"env_vars\" (object). Deploy the payment-api v2.3.1 to staging with 3 replicas, health check at /health, and set DATABASE_URL and STRIPE_KEY env vars.",
+    "input": "",
+    "output": "{\"function\":\"deploy_service\",\"parameters\":{\"service_name\":\"payment-api\",\"version\":\"2.3.1\",\"environment\":\"staging\",\"replicas\":3,\"health_check_path\":\"/health\",\"env_vars\":{\"DATABASE_URL\":\"postgresql://staging-db:5432/payments\",\"STRIPE_KEY\":\"sk_test_staging_key_placeholder\"}}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"run_backup\" with parameters: \"source_path\" (string), \"destination\" (string), \"backup_type\" (one of: \"full\", \"incremental\", \"differential\"), \"compression\" (boolean), \"encryption_key_id\" (string, optional), \"retention_days\" (integer). Run a full compressed backup of /var/data to s3://backups/daily with encryption key KEY-001, retain for 90 days.",
+    "input": "",
+    "output": "{\"function\":\"run_backup\",\"parameters\":{\"source_path\":\"/var/data\",\"destination\":\"s3://backups/daily\",\"backup_type\":\"full\",\"compression\":true,\"encryption_key_id\":\"KEY-001\",\"retention_days\":90}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"create_invoice\" with parameters: \"customer_id\" (string), \"items\" (array of {\"description\": string, \"quantity\": integer, \"unit_price\": number}), \"due_date\" (YYYY-MM-DD), \"currency\" (ISO code), \"notes\" (string, optional). Create an invoice for customer C-1234 due in 30 days in USD: 5 hours of consulting at $150/hr and 1 annual license at $2000.",
+    "input": "",
+    "output": "{\"function\":\"create_invoice\",\"parameters\":{\"customer_id\":\"C-1234\",\"items\":[{\"description\":\"Consulting Services\",\"quantity\":5,\"unit_price\":150.00},{\"description\":\"Annual License\",\"quantity\":1,\"unit_price\":2000.00}],\"due_date\":\"2025-08-12\",\"currency\":\"USD\",\"notes\":\"5 hours of consulting at $150/hr and 1 annual software license.\"}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for the \"send_email\" function with parameters: \"to\" (email string), \"subject\" (string), \"body\" (string), \"cc\" (array of emails, optional), \"priority\" (one of: \"low\", \"normal\", \"high\"). The user says: Send a high priority email to boss@company.com about the quarterly report being ready, CC the finance team at finance@company.com.",
+    "input": "",
+    "output": "{\"function\":\"send_email\",\"parameters\":{\"to\":\"boss@company.com\",\"subject\":\"Quarterly Report Ready\",\"body\":\"Dear Boss,\\n\\nI am writing to inform you that the quarterly report has been completed and is now ready for your review.\\n\\nPlease let me know if you need any additional information or modifications.\\n\\nBest regards\",\"cc\":[\"finance@company.com\"],\"priority\":\"high\"}}"
+  },
+  {
+    "instruction": "Generate a JSON function call for \"translate_text\" with parameters: \"text\" (string), \"source_language\" (ISO 639-1 code), \"target_language\" (ISO 639-1 code), \"formality\" (one of: \"formal\", \"informal\", \"auto\"), \"glossary_id\" (string, optional). Translate 'Good morning, how can I help you today?' from English to Japanese with formal tone.",
+    "input": "",
+    "output": "{\"function\":\"translate_text\",\"parameters\":{\"text\":\"Good morning, how can I help you today?\",\"source_language\":\"en\",\"target_language\":\"ja\",\"formality\":\"formal\"}}"
+  }
+]

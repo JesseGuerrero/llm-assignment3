@@ -1,0 +1,16 @@
+{
+  "raw_count": 51760,
+  "rejected": {
+    "output_too_short": 142,
+    "too_many_placeholders": 70,
+    "placeholder_in_output": 38,
+    "url_heavy": 4
+  },
+  "rejected_total": 254,
+  "duplicates_removed": 30,
+  "clean_total": 51476,
+  "train_count": 48903,
+  "eval_count": 2573,
+  "eval_ratio": 0.05,
+  "seed": 42
+}

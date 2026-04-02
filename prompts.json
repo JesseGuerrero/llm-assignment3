@@ -1,0 +1,252 @@
+{
+  "json_extraction": [
+    {
+      "instruction": "Extract all person names, their roles, and any dates mentioned in the text. Return a JSON object with a \"people\" array where each entry has \"name\", \"role\", and \"date\" fields.",
+      "input": "On March 15, 2024, CEO Laura Chen announced that VP of Engineering Marcus Webb would lead the new AI division. CTO Diana Patel confirmed the restructuring during the board meeting."
+    },
+    {
+      "instruction": "Extract the product information from this review into a JSON object with fields: \"product_name\", \"brand\", \"price\", \"rating\" (as a number), and \"pros\" (as an array).",
+      "input": "I bought the Sony WH-1000XM5 headphones for $349.99 and I'd give them a solid 4.5 out of 5. The noise cancellation is incredible, battery life lasts forever, and they're super comfortable for long flights."
+    },
+    {
+      "instruction": "Parse the following email into a JSON object with fields: \"from\", \"to\", \"subject\", \"date\", \"action_items\" (array of strings).",
+      "input": "From: john.smith@acme.com\nTo: sarah.jones@acme.com\nDate: Jan 8, 2025\nSubject: Q1 Planning\n\nHi Sarah, please review the budget proposal by Friday, schedule a meeting with the marketing team next week, and send me the updated KPIs before our Monday standup."
+    },
+    {
+      "instruction": "Extract all addresses mentioned in the text and return them as a JSON array of objects with \"street\", \"city\", \"state\", and \"zip\" fields.",
+      "input": "Our main office is at 450 Serra Mall, Stanford, CA 94305. The satellite office moved to 1600 Amphitheatre Parkway, Mountain View, CA 94043 last year. Send returns to 410 Terry Ave N, Seattle, WA 98109."
+    },
+    {
+      "instruction": "Extract the event details from this announcement into a JSON object with: \"event_name\", \"date\", \"time\", \"location\", \"organizer\", and \"registration_fee\".",
+      "input": "Join us for TechSummit 2025, hosted by the Bay Area Developer Guild on Saturday, June 14th from 9:00 AM to 5:00 PM at the Moscone Center in San Francisco. Early bird registration is $150."
+    },
+    {
+      "instruction": "Extract all the medications, their dosages, and frequencies from this medical note. Return a JSON object with a \"medications\" array containing objects with \"name\", \"dosage\", and \"frequency\".",
+      "input": "Patient is currently on Metformin 500mg twice daily, Lisinopril 10mg once daily in the morning, and Atorvastatin 20mg at bedtime. Vitamin D3 2000 IU daily was added at today's visit."
+    },
+    {
+      "instruction": "Parse this recipe into a JSON object with \"title\", \"prep_time\", \"cook_time\", \"servings\" (number), and \"ingredients\" (array of objects with \"item\", \"quantity\", and \"unit\").",
+      "input": "Classic Banana Bread - Prep: 15 min, Cook: 60 min, Serves 8. You'll need 3 ripe bananas, 1/3 cup melted butter, 3/4 cup sugar, 1 egg, 1 teaspoon vanilla extract, 1 teaspoon baking soda, and 1.5 cups all-purpose flour."
+    },
+    {
+      "instruction": "Extract the job posting details into a JSON object with: \"title\", \"company\", \"location\", \"salary_range\", \"experience_years\", and \"required_skills\" (array).",
+      "input": "We're hiring a Senior Backend Engineer at Stripe in San Francisco (hybrid). Compensation: $180K-$250K. Requires 5+ years experience. Must know Go, PostgreSQL, Kubernetes, and distributed systems. Experience with payment systems is a plus."
+    },
+    {
+      "instruction": "Extract all numerical statistics from this sports report into a JSON object with a \"stats\" array containing objects with \"player\", \"stat_type\", and \"value\".",
+      "input": "LeBron James finished with 32 points, 8 rebounds, and 11 assists. Anthony Davis added 28 points and 14 rebounds. Austin Reaves contributed 18 points and 6 assists off the bench."
+    },
+    {
+      "instruction": "Parse this flight itinerary into a JSON object with a \"flights\" array where each flight has: \"airline\", \"flight_number\", \"departure_city\", \"arrival_city\", \"departure_time\", and \"arrival_time\".",
+      "input": "Outbound: United UA 234, San Antonio to Chicago O'Hare, departs 7:15 AM arrives 9:45 AM. Connection: United UA 891, Chicago O'Hare to London Heathrow, departs 11:30 AM arrives 12:45 AM+1. Return: British Airways BA 193, London Heathrow to San Antonio via Dallas, departs 10:00 AM arrives 4:30 PM."
+    },
+    {
+      "instruction": "Extract the financial data from this quarterly report summary into a JSON object with: \"company\", \"quarter\", \"year\", \"revenue\", \"net_income\", \"eps\", and \"yoy_growth\".",
+      "input": "Apple Inc. reported Q4 2024 results: revenue of $94.9 billion, up 6% year-over-year. Net income was $14.7 billion. Earnings per share came in at $1.64, beating analyst expectations of $1.60."
+    },
+    {
+      "instruction": "Extract all the technical specifications from this product listing into a JSON object with fields for each specification.",
+      "input": "MacBook Pro 16-inch (2024): Apple M3 Max chip, 36GB unified memory, 1TB SSD storage, 16.2-inch Liquid Retina XDR display (3456x2234), 22-hour battery life, weighs 4.7 pounds, three Thunderbolt 4 ports, HDMI port, MagSafe 3."
+    }
+  ],
+  "schema_constrained_generation": [
+    {
+      "instruction": "Generate a valid JSON object representing a user profile that conforms to this schema: {\"name\": string, \"age\": integer, \"email\": string, \"subscription\": one of [\"free\", \"pro\", \"enterprise\"], \"features_enabled\": array of strings}. Make up realistic data.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON object representing a weather forecast that matches this schema: {\"city\": string, \"date\": string (YYYY-MM-DD), \"high_temp_f\": number, \"low_temp_f\": number, \"conditions\": string, \"precipitation_chance\": number (0-100), \"wind_mph\": number}.",
+      "input": ""
+    },
+    {
+      "instruction": "Create a JSON array of exactly 3 book objects matching this schema: {\"title\": string, \"author\": string, \"year\": integer, \"genre\": one of [\"fiction\", \"non-fiction\", \"science\", \"history\", \"biography\"], \"pages\": integer, \"isbn\": string}.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON object for a restaurant menu item conforming to: {\"name\": string, \"description\": string (max 100 chars), \"price\": number, \"currency\": \"USD\", \"category\": one of [\"appetizer\", \"entree\", \"dessert\", \"beverage\"], \"allergens\": array of strings, \"vegetarian\": boolean}.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON object representing an API error response conforming to this schema: {\"error\": {\"code\": integer, \"type\": one of [\"validation_error\", \"auth_error\", \"not_found\", \"rate_limit\", \"server_error\"], \"message\": string, \"details\": array of {\"field\": string, \"issue\": string}}}.",
+      "input": ""
+    },
+    {
+      "instruction": "Create a JSON object for a movie listing that conforms to: {\"title\": string, \"director\": string, \"year\": integer (1900-2025), \"runtime_minutes\": integer, \"genres\": array of strings (max 3), \"rating\": one of [\"G\", \"PG\", \"PG-13\", \"R\", \"NC-17\"], \"imdb_score\": number (1.0-10.0)}.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON array of 2 employee records conforming to this schema: {\"employee_id\": string (format: EMP-XXXX), \"name\": string, \"department\": one of [\"engineering\", \"marketing\", \"sales\", \"hr\", \"finance\"], \"title\": string, \"start_date\": string (YYYY-MM-DD), \"salary\": number, \"is_manager\": boolean}.",
+      "input": ""
+    },
+    {
+      "instruction": "Create a JSON object representing a shipping order that matches: {\"order_id\": string, \"status\": one of [\"pending\", \"processing\", \"shipped\", \"delivered\", \"returned\"], \"items\": array of {\"sku\": string, \"name\": string, \"quantity\": integer, \"price\": number}, \"shipping_address\": {\"street\": string, \"city\": string, \"state\": string, \"zip\": string}, \"total\": number}.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON configuration object for a web server conforming to: {\"host\": string, \"port\": integer (1024-65535), \"ssl\": boolean, \"max_connections\": integer, \"timeout_seconds\": integer, \"cors_origins\": array of strings, \"log_level\": one of [\"debug\", \"info\", \"warn\", \"error\"]}.",
+      "input": ""
+    },
+    {
+      "instruction": "Create a JSON object representing a student transcript entry conforming to: {\"student_id\": string, \"course_code\": string, \"course_name\": string, \"semester\": one of [\"fall\", \"spring\", \"summer\"], \"year\": integer, \"grade\": one of [\"A\", \"B\", \"C\", \"D\", \"F\", \"W\"], \"credit_hours\": integer (1-4)}.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON object for a fitness workout log matching: {\"date\": string (YYYY-MM-DD), \"workout_type\": one of [\"strength\", \"cardio\", \"flexibility\", \"hiit\"], \"duration_minutes\": integer, \"exercises\": array of {\"name\": string, \"sets\": integer, \"reps\": integer, \"weight_lbs\": number}, \"calories_burned\": integer, \"notes\": string}.",
+      "input": ""
+    },
+    {
+      "instruction": "Create a JSON object representing a software bug report conforming to: {\"id\": string (format: BUG-XXXX), \"title\": string, \"severity\": one of [\"critical\", \"high\", \"medium\", \"low\"], \"status\": one of [\"open\", \"in_progress\", \"resolved\", \"closed\"], \"reporter\": string, \"assignee\": string, \"steps_to_reproduce\": array of strings, \"expected_behavior\": string, \"actual_behavior\": string}.",
+      "input": ""
+    }
+  ],
+  "exact_label_classification": [
+    {
+      "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+      "input": "This laptop is absolutely terrible. The battery dies after two hours, the keyboard feels cheap, and it crashed three times in the first week. Complete waste of money."
+    },
+    {
+      "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+      "input": "The camera quality is decent for the price. Nothing amazing but gets the job done. Battery life is average."
+    },
+    {
+      "instruction": "Classify the sentiment of this product review. Return a JSON object with \"text\" (first 50 chars of input), \"label\" (one of: \"positive\", \"negative\", \"neutral\"), and \"confidence\" (number 0.0-1.0).",
+      "input": "Best purchase I've ever made! The sound quality is phenomenal, comfort is outstanding, and the noise cancellation is world-class. Worth every penny."
+    },
+    {
+      "instruction": "Classify this customer support ticket by urgency. Return a JSON object with \"ticket_summary\" (one sentence), \"category\" (one of: \"billing\", \"technical\", \"account\", \"feedback\", \"other\"), and \"priority\" (one of: \"critical\", \"high\", \"medium\", \"low\").",
+      "input": "I've been charged twice for my subscription this month. My card shows two $49.99 charges on Dec 1st and Dec 3rd. I need a refund for the duplicate charge immediately."
+    },
+    {
+      "instruction": "Classify this customer support ticket by urgency. Return a JSON object with \"ticket_summary\" (one sentence), \"category\" (one of: \"billing\", \"technical\", \"account\", \"feedback\", \"other\"), and \"priority\" (one of: \"critical\", \"high\", \"medium\", \"low\").",
+      "input": "Just wanted to say I love the new dark mode feature! Would be cool if you added custom themes too."
+    },
+    {
+      "instruction": "Classify this email as spam or not. Return a JSON object with \"subject\" (the email subject), \"classification\" (one of: \"spam\", \"not_spam\"), \"reason\" (brief explanation).",
+      "input": "Subject: URGENT: You've Won $5,000,000!!!\n\nDear Lucky Winner, you have been selected in our international lottery program. Click here to claim your prize immediately. Send your bank details to verify your identity."
+    },
+    {
+      "instruction": "Classify this email as spam or not. Return a JSON object with \"subject\" (the email subject), \"classification\" (one of: \"spam\", \"not_spam\"), \"reason\" (brief explanation).",
+      "input": "Subject: Team standup notes - March 15\n\nHi team, here are the action items from today's standup: 1) Jake will finish the API refactor by Wednesday, 2) Maria will update the test suite, 3) Sprint review moved to Friday 2pm."
+    },
+    {
+      "instruction": "Classify the programming language of this code snippet. Return a JSON object with \"language\" (one of: \"python\", \"javascript\", \"java\", \"cpp\", \"rust\", \"go\", \"other\"), \"confidence\" (number 0.0-1.0), and \"indicators\" (array of identifying features).",
+      "input": "fn main() {\n    let mut v: Vec<i32> = vec![1, 2, 3];\n    v.iter().filter(|&&x| x > 1).for_each(|x| println!(\"{}\", x));\n}"
+    },
+    {
+      "instruction": "Classify the programming language of this code snippet. Return a JSON object with \"language\" (one of: \"python\", \"javascript\", \"java\", \"cpp\", \"rust\", \"go\", \"other\"), \"confidence\" (number 0.0-1.0), and \"indicators\" (array of identifying features).",
+      "input": "const express = require('express');\nconst app = express();\napp.get('/api/users', async (req, res) => {\n  const users = await db.query('SELECT * FROM users');\n  res.json(users);\n});"
+    },
+    {
+      "instruction": "Classify this news headline by topic. Return a JSON object with \"headline\": string, \"category\" (one of: \"politics\", \"technology\", \"sports\", \"business\", \"science\", \"entertainment\", \"health\"), and \"subcategory\": string.",
+      "input": "NASA's Artemis III Mission Successfully Lands First Woman on the Moon"
+    },
+    {
+      "instruction": "Classify this news headline by topic. Return a JSON object with \"headline\": string, \"category\" (one of: \"politics\", \"technology\", \"sports\", \"business\", \"science\", \"entertainment\", \"health\"), and \"subcategory\": string.",
+      "input": "Federal Reserve Holds Interest Rates Steady Amid Inflation Concerns"
+    },
+    {
+      "instruction": "Classify the toxicity level of this online comment. Return a JSON object with \"text\" (first 50 chars), \"is_toxic\" (boolean), \"toxicity_type\" (one of: \"none\", \"insult\", \"threat\", \"harassment\", \"hate_speech\"), and \"severity\" (one of: \"none\", \"mild\", \"moderate\", \"severe\").",
+      "input": "This is the dumbest take I've ever seen. You clearly have no idea what you're talking about. Go back to school."
+    }
+  ],
+  "json_repair": [
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"name\": \"Alice\", \"age\": 30, \"email\": \"alice@example.com\",}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{'name': 'Bob', 'scores': [95, 87, 92], 'passed': True}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"users\": [{\"id\": 1, \"name\": \"John\"}, {\"id\": 2, \"name\": \"Jane\"}}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"config\": {\"host\": \"localhost\", port: 8080, \"debug\": true, \"tags\": [\"web\", \"api\"]}}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "[{\"item\": \"laptop\", \"price\": 999.99}, {\"item\": \"mouse\", \"price\": 29.99,]"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"message\": \"He said \"hello\" to everyone\", \"count\": 5}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"name\": \"Test\"\n\"value\": 42\n\"active\": true}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"data\": {\"items\": [{\"id\": 1, \"label\": \"first\"}, {\"id\": 2, \"label\": \"second\",}], \"total\": 2,}}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"temperature\": 72.5, \"unit\": \"fahrenheit\", \"readings\": [68.1, 70.3, 72.5, 74.2,] \"timestamp\": \"2024-01-15T10:30:00Z\"}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{name: \"Server Config\", settings: {memory: \"16GB\", cpu: 4, storage: \"500GB\"}}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"response\": {\"status\": 200, \"body\": {\"user\": {\"id\": 42, \"name\": \"Jane Doe\", \"roles\": [\"admin\", \"editor\"]}}}"
+    },
+    {
+      "instruction": "The following JSON is malformed. Fix it and return only the corrected, valid JSON.",
+      "input": "{\"log_entry\": {\"level\": \"ERROR\", \"message\": \"Connection failed: timeout after 30s\", \"metadata\": {\"retry_count\": 3, \"endpoint\": \"https://api.example.com/v2/data\", \"correlation_id\": undefined}}}"
+    }
+  ],
+  "tool_call_generation": [
+    {
+      "instruction": "Generate a JSON function call to search for flights. The function is called \"search_flights\" and accepts parameters: \"origin\" (IATA code), \"destination\" (IATA code), \"departure_date\" (YYYY-MM-DD), \"passengers\" (integer), and \"class\" (one of: \"economy\", \"business\", \"first\"). The user wants to fly from San Antonio to New York on July 4th, 2025 for 2 people in economy.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for the \"send_email\" function with parameters: \"to\" (email string), \"subject\" (string), \"body\" (string), \"cc\" (array of emails, optional), \"priority\" (one of: \"low\", \"normal\", \"high\"). The user says: Send a high priority email to boss@company.com about the quarterly report being ready, CC the finance team at finance@company.com.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"create_calendar_event\" with parameters: \"title\" (string), \"start_time\" (ISO 8601), \"end_time\" (ISO 8601), \"location\" (string, optional), \"attendees\" (array of emails), \"reminder_minutes\" (integer). Schedule a team lunch next Tuesday from noon to 1pm at Luigi's Pizza, invite alice@work.com and bob@work.com, with a 30 minute reminder.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for the \"query_database\" function with parameters: \"table\" (string), \"columns\" (array of strings), \"where\" (object with field/operator/value), \"order_by\" (string), \"limit\" (integer). The user wants the top 10 customers by total_spent from the customers table, only those with status 'active', showing name, email, and total_spent.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"deploy_service\" with parameters: \"service_name\" (string), \"version\" (semver string), \"environment\" (one of: \"dev\", \"staging\", \"production\"), \"replicas\" (integer), \"health_check_path\" (string), \"env_vars\" (object). Deploy the payment-api v2.3.1 to staging with 3 replicas, health check at /health, and set DATABASE_URL and STRIPE_KEY env vars.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"resize_image\" with parameters: \"source_url\" (string), \"width\" (integer), \"height\" (integer), \"format\" (one of: \"png\", \"jpg\", \"webp\"), \"quality\" (integer 1-100), \"maintain_aspect_ratio\" (boolean). Resize the image at https://example.com/photo.png to 800x600 as a webp at 85% quality, keeping aspect ratio.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"create_invoice\" with parameters: \"customer_id\" (string), \"items\" (array of {\"description\": string, \"quantity\": integer, \"unit_price\": number}), \"due_date\" (YYYY-MM-DD), \"currency\" (ISO code), \"notes\" (string, optional). Create an invoice for customer C-1234 due in 30 days in USD: 5 hours of consulting at $150/hr and 1 annual license at $2000.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"set_thermostat\" with parameters: \"device_id\" (string), \"target_temp_f\" (number), \"mode\" (one of: \"heat\", \"cool\", \"auto\", \"off\"), \"schedule\" (object with \"start_time\" and \"end_time\" as HH:MM strings, optional). Set the living room thermostat (device LR-001) to 72 degrees in auto mode from 8am to 10pm.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"translate_text\" with parameters: \"text\" (string), \"source_language\" (ISO 639-1 code), \"target_language\" (ISO 639-1 code), \"formality\" (one of: \"formal\", \"informal\", \"auto\"), \"glossary_id\" (string, optional). Translate 'Good morning, how can I help you today?' from English to Japanese with formal tone.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"create_user\" with parameters: \"username\" (string), \"email\" (string), \"role\" (one of: \"admin\", \"editor\", \"viewer\"), \"permissions\" (array of strings), \"metadata\" (object, optional). Create an editor user for jane.doe@company.com with permissions to read, write, and publish, and set their department to 'marketing' in metadata.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"run_backup\" with parameters: \"source_path\" (string), \"destination\" (string), \"backup_type\" (one of: \"full\", \"incremental\", \"differential\"), \"compression\" (boolean), \"encryption_key_id\" (string, optional), \"retention_days\" (integer). Run a full compressed backup of /var/data to s3://backups/daily with encryption key KEY-001, retain for 90 days.",
+      "input": ""
+    },
+    {
+      "instruction": "Generate a JSON function call for \"place_order\" with parameters: \"symbol\" (stock ticker), \"side\" (one of: \"buy\", \"sell\"), \"quantity\" (integer), \"order_type\" (one of: \"market\", \"limit\", \"stop\"), \"limit_price\" (number, required if limit order), \"time_in_force\" (one of: \"day\", \"gtc\", \"ioc\"). Place a limit buy order for 100 shares of AAPL at $185.50 good-til-cancelled.",
+      "input": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "teacher_model": "claude-opus-4-6",
+  "api_url": "http://23.171.9.3:8317/v1",
+  "stats": {
+    "total": 60,
+    "valid": 60,
+    "invalid": 0,
+    "api_fail": 0
+  },
+  "task_type_counts": {
+    "json_extraction": 12,
+    "schema_constrained_generation": 12,
+    "exact_label_classification": 12,
+    "json_repair": 12,
+    "tool_call_generation": 12
+  },
+  "train_count": 54,
+  "eval_count": 6
+}
